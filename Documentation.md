@@ -6,8 +6,8 @@ The translation process is managed by [translatewiki.net](http://translatewiki.n
 
 ## Usage
 
-> Toolserver: `IntuitionStartFile = '/home/project/i/n/t/intuition/ToolserverI18N/ToolStart.php'`
 > Tool Labs: `IntuitionStartFile = '/home/project/intuition/src/Intuition/ToolStart.php'`
+> <br>Toolserver: `IntuitionStartFile = '/home/project/i/n/t/intuition/ToolserverI18N/ToolStart.php'`
 
 1. Include `ToolStart.php`.
 1. Create an instance of the TsIntuition class and assign it to a variable `$I18N`.
