@@ -372,7 +372,7 @@ There are a few demonstration pages to show you how this tool works.
 [Check them out](https://tools.wmflabs.org/intuition/demo/demo1.php)!
 
 ### Register entire text-domain locally
-* In our example we'll be translating "FooBear Tool" at toolserver.org/~johndoe/FooBear.php
+* In our example we'll be translating "FooBear Tool" at `tools.wmflabs.org/foobear/`
 * Create an i18n file: `Foobear.i18n.php` in the same directory (text-domain should only contain lowercase alphabetical and numerical characters starting with a capital letter)
 * Define the `$messages` array. Like the following;
 ```php
@@ -403,17 +403,11 @@ $I18N->setDomain( 'Foobear' );
 
 $I18N->msg( 'view-bottomup' ); // is "Turn upside down".
 ```
-* When all this is fine you can commit that file to SVN (if you have access) or request addition at [translatewiki.net](http://translatewiki.net/wiki/Translating_talk:Toolserver)
+* When all this is fine you can commit that file to SVN (if you have access) or request addition at [translatewiki.net](http://translatewiki.net/wiki/Translating_talk:Intuition)
 
 ### Todo
 * `public function gender( $gender, $male, $female, $unknown )`
  * Determined based on cookie, just like language is and managed from the settings page.
 
 ## Set up
-To see how the project itself is set up at Toolserver. Check [the SVN repository](https://svn.toolserver.org/svnroot/p_intuition/trunk) of the "intuition" MMP (especially the [`toolserver_init`](https://svn.toolserver.org/svnroot/p_intuition/trunk/toolserver_init) file). That repository also contains easy to use maintenance scripts to deploy the latest version from version control.
-
-* https://svn.toolserver.org/svnroot/p_intuition/trunk
-* https://toolserver.org/~intuition/logs/
-
-## Tools translated by Toolserver Intuition
-> See [Tools translated by Toolserver Intuition](https://wiki.toolserver.org/view/Category:Tools_translated_by_Toolserver_Intuition)
+If you're interested in joining the project as framework collaborator or have questions on how the framework is centrally installed at Tool Labs or Toolserver, contact [Krinkle](https://github.com/Krinkle) or [file an issue](https://github.com/Krinkle/TsIntuition/issues).
