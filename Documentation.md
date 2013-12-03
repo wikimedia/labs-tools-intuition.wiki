@@ -6,13 +6,16 @@ The translation process is managed by [translatewiki.net](http://translatewiki.n
 
 ## Usage
 
+> Toolserver: `IntuitionStartFile = '/home/project/i/n/t/intuition/ToolserverI18N/ToolStart.php'`
+> Tool Labs: `IntuitionStartFile = '/home/project/intuition/src/Intuition/ToolStart.php'`
+
 1. Include `ToolStart.php`.
 1. Create an instance of the TsIntuition class and assign it to a variable `$I18N`.
 
 Example:
 ```php
 <?php
-require_once( '{{TsIntPath}}/ToolStart.php' );
+require_once( '{{IntuitionStartFile}}' );
 $I18N = new TsIntuition( array(
   // Name of your (primary) text domain
   'domain' => 'mytoolname',
@@ -23,7 +26,7 @@ echo $I18N->msg( 'welcome' );
 
 **Note:** If you need messages from multiple domains, you **should not create multiple instances** of this class. Instead use the second argument of `msg()`. This class is not a wrapper for one particular domain, it's a wrapper for the entire system and the `domain` option sets the default domain for `msg` requests.
 
-**Demo:** Check a live working sandbox demo of the above script: [demo1](https://toolserver.org/~intuition/demo/demo1.php).
+**Demo:** Check a live working sandbox demo of the above script: [demo1](https://tools.wmflabs.org/intuition/demo/demo1.php).
 
 ## TsIntuition Class
 ### Initialization
@@ -240,7 +243,7 @@ This function checks wether the current visitor has cookies set already or if it
 
 
 ### Backlinks
-> See http://toolserver.org/~intuition/demo/demo5.php for a live demo of these
+> See https://tools.wmflabs.org/intuition/demo/demo5.php for a live demo of these
 
 #### getPromoBox
 #### getPromoBox
@@ -366,7 +369,7 @@ $I18N->setMsgs( $tmpMsgs  );
 
 ### Demos
 There are a few demonstration pages to show you how this tool works.
-[Check them out](https://toolserver.org/~intuition/demo/demo1.php)!
+[Check them out](https://tools.wmflabs.org/intuition/demo/demo1.php)!
 
 ### Register entire text-domain locally
 * In our example we'll be translating "FooBear Tool" at toolserver.org/~johndoe/FooBear.php
