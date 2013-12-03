@@ -1,4 +1,4 @@
-**Intuition** is a framework to provide internationalization ( _i18n_ ) for tools hosted at [Toolserver.org](https://meta.wikimedia.org/wiki/Toolserver).
+**Intuition** is a framework to provide internationalization ( _i18n_ ) for tools hosted at [Tool Labs](https://tools.wmflabs.org) or [Toolserver.org](https://toolserver.org).
 
 > Intuition (INTUI-tion) stands for "<u>In</u>ternationalization for <u>T</u>oolserver's <u>U</u>ser <u>I</u>nterface".
 
@@ -407,7 +407,7 @@ $I18N->msg( 'view-bottomup' ); // is "Turn upside down".
 
 ### Todo
 * `public function gender( $gender, $male, $female, $unknown )`
-** Determined based on cookie, just like language is and managed from the settings page.
+ * Determined based on cookie, just like language is and managed from the settings page.
 
 ## Set up
 To see how the project itself is set up at Toolserver. Check [the SVN repository](https://svn.toolserver.org/svnroot/p_intuition/trunk) of the "intuition" MMP (especially the [`toolserver_init`](https://svn.toolserver.org/svnroot/p_intuition/trunk/toolserver_init) file). That repository also contains easy to use maintenance scripts to deploy the latest version from version control.
