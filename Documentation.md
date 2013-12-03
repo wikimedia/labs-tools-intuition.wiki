@@ -403,7 +403,7 @@ $I18N->setDomain( 'Foobear' );
 
 $I18N->msg( 'view-bottomup' ); // is "Turn upside down".
 ```
-* When all this is fine you can commit that file to SVN (if you have access) or request addition at [translatewiki.net](http://translatewiki.net/wiki/Translating_talk:Intuition)
+* When all this is fine you can commit that file to your fork of this repository and submit a pull request, or request support via [translatewiki.net](http://translatewiki.net/wiki/Translating_talk:Intuition)
 
 ### Todo
 * `public function gender( $gender, $male, $female, $unknown )`
