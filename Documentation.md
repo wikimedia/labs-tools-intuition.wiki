@@ -16,7 +16,7 @@ Example:
 ```php
 <?php
 require_once( '{{IntuitionStartFile}}' );
-$I18N = new TsIntuition( array(
+$I18N = new Intuition( array(
   // Name of your (primary) text domain
   'domain' => 'mytoolname',
 ) );
@@ -28,7 +28,7 @@ echo $I18N->msg( 'welcome' );
 
 **Demo:** Check a live working sandbox demo of the above script: [demo1](https://tools.wmflabs.org/intuition/demo/demo1.php).
 
-## TsIntuition Class
+## Intuition Class
 ### Initialization
 #### construct
 **Arguments**:
@@ -47,14 +47,14 @@ echo $I18N->msg( 'welcome' );
 ```php
 <?php
 // Basic example
-$I18N = new TsIntuition( 'Mytool' );
+$I18N = new Intuition( 'Mytool' );
 
 // Advanced example. This is in case you already have the _() function for something else
 $opts = array(
  'globalfunctions' => false,
  'domain' => 'mytool',
 );
-$I18N = new TsIntuition( $opts );
+$I18N = new Intuition( $opts );
 ```
 
 ### Message functions
@@ -279,7 +279,7 @@ $I18N->dateFormatted( 1302121820 ); // "06 april 2011"
 ```
 
 #### refreshLang
-In the constructor the language choise will be initialized. It starts by checking if there were any hard overrides passed as an option, then it checks (if the param wasn't disabled) if userlang contains a usable value. And if no override is present it will get the userlang-cookie and use it as active language. If the visitor has never visited a tool translated by TsIntuition English will be presumed and used  as default.
+In the constructor the language choise will be initialized. It starts by checking if there were any hard overrides passed as an option, then it checks (if the param wasn't disabled) if userlang contains a usable value. And if no override is present it will get the userlang-cookie and use it as active language. If the visitor has never visited a tool translated by Intuition English will be presumed and used  as default.
 
 Calling `refreshLang` will drop the currently selected language, and re-do initialization.
 
@@ -347,7 +347,7 @@ The automated translatewiki.net synchronization is now active, but sometimes you
 ### Register single messages locally
 * Initialiaze everything as usual, for example:
 ```php
-$I18N = new TsIntuition( 'Mydomain' );
+$I18N = new Intuition( 'Mydomain' );
 ```
 
 * Then you can add one message:
@@ -392,12 +392,12 @@ $messages['en'] = array(
   'disclaimer' => 'No bears were harmed while making this tool. And bunnies are cute, even though they make typos!',
 );
 ```
-* Load the file into the message memory of TsIntuition, and set it as default for messages from now on:
+* Load the file into the message memory of Intuition, and set it as default for messages from now on:
 ```php
 <?php
-//$I18N = new TsIntuition( 'Foobear' ); // Since we're debugging, we load this file first and set the domain thereafter:
+//$I18N = new Intuition( 'Foobear' ); // Since we're debugging, we load this file first and set the domain thereafter:
 
-$I18N = new TsIntuition();
+$I18N = new Intuition();
 $I18N->loadTextdomainFromFile( __DIR__ . '/Foobear.i18n.php', 'Foobear' );
 $I18N->setDomain( 'Foobear' );
 
@@ -410,4 +410,4 @@ $I18N->msg( 'view-bottomup' ); // is "Turn upside down".
  * Determined based on cookie, just like language is and managed from the settings page.
 
 ## Set up
-If you're interested in joining the project as framework collaborator or have questions on how the framework is centrally installed at Tool Labs or Toolserver, contact [Krinkle](https://github.com/Krinkle) or [file an issue](https://github.com/Krinkle/TsIntuition/issues).
+If you're interested in joining the project as framework collaborator or have questions on how the framework is centrally installed at Tool Labs or Toolserver, contact [Krinkle](https://github.com/Krinkle) or [file an issue](https://github.com/Krinkle/intuition/issues).
