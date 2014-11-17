@@ -1,4 +1,4 @@
-**Intuition** is a framework to provide internationalization ( _i18n_ ) for tools hosted at [Tool Labs](https://tools.wmflabs.org) or [Toolserver.org](https://toolserver.org).
+**Intuition** is a framework to provide internationalization ( _i18n_ ) for tools hosted at [Tool Labs](https://tools.wmflabs.org).
 
 > Intuition (INTUI-tion) stands for "<u>In</u>ternationalization for <u>T</u>oolserver's <u>U</u>ser <u>I</u>nterface".
 
@@ -7,7 +7,6 @@ The translation process is managed by [translatewiki.net](http://translatewiki.n
 ## Usage
 
 > Tool Labs: `IntuitionStartFile = '/data/project/intuition/src/Intuition/ToolStart.php'`
-> <br>Toolserver: `IntuitionStartFile = '/home/project/i/n/t/intuition/ToolserverI18N/ToolStart.php'`
 
 1. Include `ToolStart.php`.
 1. Create an instance of the TsIntuition class and assign it to a variable `$I18N`.
@@ -410,4 +409,4 @@ $I18N->msg( 'view-bottomup' ); // is "Turn upside down".
  * Determined based on cookie, just like language is and managed from the settings page.
 
 ## Set up
-If you're interested in joining the project as framework collaborator or have questions on how the framework is centrally installed at Tool Labs or Toolserver, contact [Krinkle](https://github.com/Krinkle) or [file an issue](https://github.com/Krinkle/intuition/issues).
+If you're interested in joining the project as framework collaborator or have questions on how the framework is centrally installed at Tool Labs, contact [Krinkle](https://github.com/Krinkle) or [file an issue](https://github.com/Krinkle/intuition/issues).
