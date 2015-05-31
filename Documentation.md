@@ -12,8 +12,7 @@ The translation process is managed by [translatewiki.net](http://translatewiki.n
 Example:
 ```php
 <?php
-define( 'INTUITION_START', '/data/project/intuition/src/Intuition/ToolStart.php' );
-require_once INTUITION_START;
+require_once '/data/project/intuition/src/Intuition/ToolStart.php';
 $I18N = new Intuition( array(
   // Name of your (primary) text domain
   'domain' => 'mytoolname',
