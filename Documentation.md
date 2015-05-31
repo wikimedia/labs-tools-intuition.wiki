@@ -182,15 +182,10 @@ array( 'en', 'EN', 'en_EN', 'EN_en' );
 array( 'zh-classical', 'ZH-CLASSICAL' , 'zh_ZH', 'ZH_zh', 'zh', 'ZH' );
 ```
 
-#### getAllRegisteredDomains
-Get an array of all registered text domains.
-
-Returns an array of textdomain keys (eg. "`Svgtranslate`") and as value the filename in which the textdomain is defined (eg. "Svgtranslate.i18n.php").
-
 ### Lang functions
 
-#### getLangFallback
-Return the fallback language for the given language (if available) returns 'en' otherwise.
+#### getLangFallbacks
+Return the fallback languages for the given language.
 
 **Arguments**
 * `$lang` (string): Language code of language to get fallback for.
@@ -198,7 +193,7 @@ Return the fallback language for the given language (if available) returns 'en' 
 **Example:**
 ```php
 <?php
-$I18N->getLangFallback( 'nds' ); // 'de'
+$I18N->getLangFallbacks( 'nds' ); // array( 'de' )
 ```
 
 #### getLangName
@@ -225,17 +220,10 @@ $langs['af']; //'Afrikaans' # Afrikaans
 $langs['he']; // 'עברית'  # Hebrew
 ```
 
-### Textdomain functions
-
-#### getDomainInfo
-
 ### Cookie functions
 
 #### renewCookies
-
 #### wipeCookies
-#### getCookieExpiration
-#### getCookieLifetime
 #### hasCookies
 This function checks wether the current visitor has cookies set already or if it's a user that is new to the tool (or hasn't set it yet / wiped it / old browser without cookies).
 
@@ -243,7 +231,6 @@ This function checks wether the current visitor has cookies set already or if it
 ### Backlinks
 > See https://tools.wmflabs.org/intuition/demo/demo5.php for a live demo of these
 
-#### getPromoBox
 #### getPromoBox
 #### getFooterLine
 
@@ -277,7 +264,7 @@ $I18N->dateFormatted( 1302121820 ); // "06 april 2011"
 ```
 
 #### refreshLang
-In the constructor the language choise will be initialized. It starts by checking if there were any hard overrides passed as an option, then it checks (if the param wasn't disabled) if userlang contains a usable value. And if no override is present it will get the userlang-cookie and use it as active language. If the visitor has never visited a tool translated by Intuition English will be presumed and used  as default.
+In the constructor the language choice will be initialized. It starts by checking if there were any hard overrides passed as an option, then it checks (if the param wasn't disabled) if userlang contains a usable value. And if no override is present it will get the userlang-cookie and use it as active language. If the visitor has never visited a tool translated by Intuition English will be presumed and used  as default.
 
 Calling `refreshLang` will drop the currently selected language, and re-do initialization.
 
@@ -340,7 +327,7 @@ echo $I18N->msg( $key, $options );
 ```
 
 ## Debug and development
-The automated translatewiki.net synchronization is now active, but sometimes you may want do manipulate a textdomain just for your own tool during debugging without making the change on translatewiki for real. Follow the next few steps to add a text domain without having to register it anywhere other than in your own code.
+The automated translatewiki.net synchronisation is now active, but sometimes you may want do manipulate a textdomain just for your own tool during debugging without making the change on translatewiki for real. Follow the next few steps to add a text domain without having to register it anywhere other than in your own code.
 
 ### Register single messages locally
 * Initialiaze everything as usual, for example:
@@ -369,43 +356,26 @@ $I18N->setMsgs( $tmpMsgs  );
 There are a few demonstration pages to show you how this tool works.
 [Check them out](https://tools.wmflabs.org/intuition/demo/demo1.php)!
 
-### Register entire text-domain locally
-* In our example we'll be translating "FooBear Tool" at `tools.wmflabs.org/foobear/`
-* Create an i18n file: `Foobear.i18n.php` in the same directory (text-domain should only contain lowercase alphabetical and numerical characters starting with a capital letter)
-* Define the `$messages` array. Like the following;
+### Register custom domain
+* Create a messages directory with a file `en.json`.
+* Define the messages object, like the following:
+```json
+{
+	"foo": "Foo bar",
+	"lorem": "Lorem ipsum",
+	"hello": "Hello world"
+}
+```
+* After instantiating Intuition, register the domain and its message directory.
 ```php
 <?php
-/**
- * Interface messages for johndoe's tool "Foobear".
- */
+$I18N = new Intuition( 'example' );
+$I18N->registerDomain( 'example', __DIR__ . '/i18n' );
 
-$messages['en'] = array(
-  'instructions' => 'Grab the tool at it lorems and hold it upside down. Accelerate from the Actions-menu.',
-  'menu-actions' => 'Actions',
-  'menu-views' => 'Views',
-  'action-accelerate' => 'Accelerate',
-  'action-reset' => 'Reset the tool',
-  'view-bottomup' => 'Turn upside down',
-  'view-topdown' => 'This is also upside down, silly.',
-  'disclaimer' => 'No bears were harmed while making this tool. And bunnies are cute, even though they make typos!',
-);
+$I18N->msg( 'foo' ); // "Foo bar"
 ```
-* Load the file into the message memory of Intuition, and set it as default for messages from now on:
-```php
-<?php
-//$I18N = new Intuition( 'Foobear' ); // Since we're debugging, we load this file first and set the domain thereafter:
 
-$I18N = new Intuition();
-$I18N->loadTextdomainFromFile( __DIR__ . '/Foobear.i18n.php', 'Foobear' );
-$I18N->setDomain( 'Foobear' );
-
-$I18N->msg( 'view-bottomup' ); // is "Turn upside down".
-```
-* When all this is fine you can commit that file to your fork of this repository and submit a pull request, or request support via [translatewiki.net](http://translatewiki.net/wiki/Translating_talk:Intuition)
-
-### Todo
-* `public function gender( $gender, $male, $female, $unknown )`
- * Determined based on cookie, just like language is and managed from the settings page.
+When you're ready to start translating the messages, commit that directory to your fork of this repository and submit a pull request; or request translation directly via [translatewiki.net](https://translatewiki.net/wiki/Translating:New_project)
 
 ## Set up
 If you're interested in joining the project as framework collaborator or have questions on how the framework is centrally installed at Tool Labs, contact [Krinkle](https://github.com/Krinkle) or [file an issue](https://github.com/Krinkle/intuition/issues).
