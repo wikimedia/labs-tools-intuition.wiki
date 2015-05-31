@@ -6,15 +6,14 @@ The translation process is managed by [translatewiki.net](http://translatewiki.n
 
 ## Usage
 
-> Tool Labs: `IntuitionStartFile = '/data/project/intuition/src/Intuition/ToolStart.php'`
-
 1. Include `ToolStart.php`.
-1. Create an instance of the TsIntuition class and assign it to a variable `$I18N`.
+1. Create an instance of the Intuition class and assign it to a variable `$I18N`.
 
 Example:
 ```php
 <?php
-require_once( '{{IntuitionStartFile}}' );
+define( 'INTUITION_START', '/data/project/intuition/src/Intuition/ToolStart.php' );
+require_once INTUITION_START;
 $I18N = new Intuition( array(
   // Name of your (primary) text domain
   'domain' => 'mytoolname',
@@ -23,7 +22,7 @@ $I18N = new Intuition( array(
 echo $I18N->msg( 'welcome' );
 ```
 
-**Note:** If you need messages from multiple domains, you **should not create multiple instances** of this class. Instead use the second argument of `msg()`. This class is not a wrapper for one particular domain, it's a wrapper for the entire system and the `domain` option sets the default domain for `msg` requests.
+**Note:** If you need messages from multiple domains, you **should not create multiple instances** of this class. Instead, use the second argument of `msg()`. This class is not a wrapper for one particular domain, it's a wrapper for the entire system and the `domain` option merely sets a default domain for the `msg` method.
 
 **Demo:** Check a live working sandbox demo of the above script: [demo1](https://tools.wmflabs.org/intuition/demo/demo1.php).
 
@@ -46,7 +45,7 @@ echo $I18N->msg( 'welcome' );
 ```php
 <?php
 // Basic example
-$I18N = new Intuition( 'Mytool' );
+$I18N = new Intuition( 'mytool' );
 
 // Advanced example. This is in case you already have the _() function for something else
 $opts = array(
