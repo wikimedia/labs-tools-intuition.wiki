@@ -1,4 +1,19 @@
-See the wiki [[Home]] for how to install Intuition.
+Refer to the [README](https://github.com/Krinkle/intuition#readme) for how to get started with Intuition.
+
+## Usage
+
+<pre lang="php">
+require_once __DIR__ . '/vendor/autoload.php';
+
+$I18N = new Intuition( 'mytool' );
+$I18N->registerDomain( 'mytool', __DIR__ . '/messages' );
+
+echo $I18N->msg( 'example' );
+</pre>
+
+**Note:** If you need messages from multiple domains, you **should not create multiple instances** of this class. Instead, use the second argument of `msg()`. This class is not a wrapper for one particular domain, it's an interface to the entire system and the `domain` option merely sets a default domain for the `msg` method.
+
+**Demo:** Check a live working sandbox demo of the above script: [demo1](https://tools.wmflabs.org/intuition/demo/demo1.php).
 
 ## Intuition Class
 ### Initialization
