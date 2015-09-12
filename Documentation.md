@@ -1,3 +1,9 @@
+**Intuition** is a framework to provide internationalization ( _i18n_ ) for tools hosted at [Tool Labs](https://tools.wmflabs.org).
+
+> Intuition (INTUI-tion) stands for "<u>In</u>ternationalization for <u>T</u>oolserver's <u>U</u>ser <u>I</u>nterface".
+
+The translation process is managed by [translatewiki.net](https://translatewiki.net) and is periodically pushed to Git.
+
 Refer to the [README](https://github.com/Krinkle/intuition#readme) for how to get started with Intuition.
 
 ## Usage
@@ -363,3 +369,6 @@ $I18N->registerDomain( 'example', __DIR__ . '/i18n' );
 
 $I18N->msg( 'foo' ); // "Foo bar"
 ```
+
+## Set up
+If you're interested in joining the project as framework collaborator or have questions on how the framework is centrally installed at Tool Labs, contact [Krinkle](https://github.com/Krinkle) or [file an issue](https://github.com/Krinkle/intuition/issues).
