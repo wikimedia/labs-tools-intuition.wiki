@@ -1,3 +1,4 @@
+See the wiki [[Home]] for how to install Intuition.
 
 ## Intuition Class
 ### Initialization
