@@ -1,5 +1,7 @@
 See <https://github.com/Krinkle/intuition/issues/45> for background information on this subject.
 
+## Migration
+
 To move messages to your own repo, follow these steps in below order.
 
 First, make sure your project does not use any `/data/project/intuition` files on Tool Labs. Install Intuition into your project directly. See updated instructions in the [readme](https://github.com/Krinkle/intuition#readme).
