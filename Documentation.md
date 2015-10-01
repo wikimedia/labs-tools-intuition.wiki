@@ -8,8 +8,7 @@ Refer to the [README](https://github.com/Krinkle/intuition#readme) for how to ge
 
 ## Usage
 
-<pre lang="php">
-require_once __DIR__ . '/vendor/autoload.php';
+<pre lang="php">require_once __DIR__ . '/vendor/autoload.php';
 
 $I18N = new Intuition( 'mytool' );
 $I18N->registerDomain( 'mytool', __DIR__ . '/messages' );
