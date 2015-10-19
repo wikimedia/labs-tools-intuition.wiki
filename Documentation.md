@@ -1,8 +1,8 @@
-**Intuition** is a framework to provide internationalization ( _i18n_ ) for tools hosted at [Tool Labs](https://tools.wmflabs.org).
+**Intuition** is a generic localisation framework originally built for Toolserver.org (later [Tool Labs](https://tools.wmflabs.org)). While primarily maintained for tools used by the Wikimedia community, it can used stand-alone as well.
 
 > Intuition (INTUI-tion) stands for "<u>In</u>ternationalization for <u>T</u>oolserver's <u>U</u>ser <u>I</u>nterface".
 
-The translation process is managed by [translatewiki.net](https://translatewiki.net) and is periodically pushed to Git.
+Intuition supports the _Banana Milkshake_ message file format (as popularised by [Wikimedia jQuery.i18n](https://github.com/wikimedia/jquery.i18n)). We recommended using [translatewiki.net](https://translatewiki.net) to manage your translations (which periodically exports using the Banana format and can push straight to your Git repository).
 
 Refer to the [README](https://github.com/Krinkle/intuition#readme) for how to get started with Intuition.
 
