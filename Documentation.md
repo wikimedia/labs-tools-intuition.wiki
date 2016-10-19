@@ -203,8 +203,19 @@ $I18N->getLangName( 'de' ); // 'Deutsch'
 $I18N->getLangName( 'blabla' ); // ''
 ```
 
+#### getAvailableLangs
+Return all languages available for the current interface.
+
+**Example:**
+```php
+<?php
+$langs = $I18N->getAvailableLangs();
+$langs['af']; //'Afrikaans' # Afrikaans
+$langs['he']; // 'עברית'  # Hebrew
+```
+
 #### getLangNames
-Return all known languages.
+Return all known languages, including those that do not have translations in the current interface.
 
 **Example:**
 ```php
