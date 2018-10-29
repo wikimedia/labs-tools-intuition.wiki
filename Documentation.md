@@ -1,4 +1,4 @@
-**Intuition** is a generic localisation framework originally built for Toolserver.org (later [Tool Labs](https://tools.wmflabs.org)). While primarily maintained for tools used by the Wikimedia community, it can used stand-alone as well.
+**Intuition** is a generic localisation framework originally built for Toolserver.org (later [Toolforge](https://tools.wmflabs.org)). While primarily maintained for tools used by the Wikimedia community, it can used stand-alone as well.
 
 > Intuition (INTUI-tion) stands for "<u>In</u>ternationalization for <u>T</u>oolserver's <u>U</u>ser <u>I</u>nterface".
 
