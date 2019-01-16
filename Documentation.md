@@ -194,7 +194,7 @@ $I18N->getLangFallbacks( 'nds' ); // array( 'de' )
 Return the language name in the native language.
 
 **Arguments**
-* `$lang` (string): Language code of language to get fallback for.
+* `$lang` (string): Language code of language to get name for.
 
 **Example:**
 ```php
