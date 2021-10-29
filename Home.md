@@ -1,1 +1,1 @@
-Welcome to the intuition wiki!
+This content was moved to https://github.com/Krinkle/intuition/tree/main/docs/
