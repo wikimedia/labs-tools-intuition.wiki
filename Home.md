@@ -1,1 +1,1 @@
-This content was moved to https://github.com/Krinkle/intuition/tree/main/docs/
+This content was moved to <https://gerrit.wikimedia.org/g/labs/tools/intuition/+/HEAD/docs/>
