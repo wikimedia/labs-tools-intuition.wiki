@@ -1,1 +1,1 @@
-This page was moved to https://github.com/Krinkle/intuition/blob/main/docs/API.md
+This page was moved to <https://gerrit.wikimedia.org/g/labs/tools/intuition/+/HEAD/docs/API.md>
